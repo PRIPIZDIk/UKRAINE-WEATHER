@@ -16,9 +16,7 @@ body {
   min-height: 100vh;
   font-family: "Manrope", sans-serif;
   color: var(--text);
-  background:
-    linear-gradient(180deg, rgba(5, 21, 38, 0.18) 0%, rgba(4, 18, 31, 0.5) 100%),
-    url("https://pika.net.ua/wp-content/uploads/2021/03/pogoda1.jpg") center / cover fixed no-repeat;
+  background: linear-gradient(180deg, var(--sky1), var(--sky2)) fixed;
   overflow-x: hidden;
 }
 
@@ -572,3 +570,37 @@ h1 {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ===== merged additions ===== */
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+:root[data-theme="light"]{--sky1:#4a90e2;--sky2:#ffd2a1;--glass:rgba(10,28,52,.52);--cloud:rgba(255,255,255,.8);--star:transparent}
+:root[data-theme="dark"]{--sky1:#060b22;--sky2:#5b3a7a;--glass:rgba(16,29,43,.5);--cloud:rgba(190,170,255,.13);--star:rgba(255,255,255,.85)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(1.5px 1.5px at 8% 12%,var(--star),transparent),radial-gradient(1.5px 1.5px at 23% 34%,var(--star),transparent),radial-gradient(2px 2px at 42% 9%,var(--star),transparent),radial-gradient(1.5px 1.5px at 61% 22%,var(--star),transparent),radial-gradient(2px 2px at 77% 8%,var(--star),transparent),radial-gradient(1.5px 1.5px at 91% 31%,var(--star),transparent),radial-gradient(1.5px 1.5px at 14% 58%,var(--star),transparent),radial-gradient(2px 2px at 55% 47%,var(--star),transparent),radial-gradient(1.5px 1.5px at 84% 62%,var(--star),transparent)}
+.clouds{position:fixed;inset:-5% -10%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 280px 70px at 18% 16%,var(--cloud),transparent 70%),radial-gradient(ellipse 340px 90px at 74% 30%,var(--cloud),transparent 70%),radial-gradient(ellipse 240px 60px at 38% 60%,var(--cloud),transparent 70%);animation:drift 70s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translateX(-5%)}to{transform:translateX(5%)}}
+.orb{position:fixed;top:14vh;right:9vw;width:100px;height:100px;border-radius:50%;z-index:-1;pointer-events:none;background:radial-gradient(circle,#fff7cf 0 38%,#ffd36b 62%,rgba(255,211,107,0) 74%);box-shadow:0 0 100px 45px rgba(255,214,120,.5)}
+:root[data-theme="dark"] .orb{width:80px;height:80px;background:radial-gradient(circle at 35% 35%,#fffdf0,#d9def0 60%,#aab4d6);box-shadow:0 0 80px 20px rgba(180,195,255,.35)}
+.scene{position:fixed;left:0;right:0;bottom:0;height:30vh;z-index:-1;pointer-events:none}
+.scene svg{width:100%;height:100%;display:block}
+.scene .night{display:none}
+:root[data-theme="dark"] .scene .day{display:none}
+:root[data-theme="dark"] .scene .night{display:block}
+.dashboard{flex-direction:column;align-items:center;justify-content:flex-start;gap:16px;padding-bottom:34vh}
+.weather-card{height:auto}
+.weather-card:hover{transform:none}
+.state{margin:40px 0;text-align:center;color:var(--muted);font-weight:600}
+.state.err{color:#ffb4b4}
+.forecast{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12)}
+.fblock h3{margin:0 0 10px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#9dc9ef}
+.frow{display:grid;grid-template-columns:72px 24px 1fr auto;gap:8px;align-items:center;padding:8px 10px;margin-bottom:6px;border-radius:10px;background:rgba(255,255,255,.07);font-size:13px}
+.frow .fc{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.frow b{white-space:nowrap}
+.detail-icon{font-size:20px}
+.widgets{width:min(930px,78vw);display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.wcard{padding:18px;border:1px solid rgba(255,255,255,.16);border-radius:22px;background:var(--glass);backdrop-filter:blur(24px) saturate(125%);box-shadow:0 20px 50px rgba(2,20,37,.22)}
+.wcard h3{margin:0 0 8px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#9dc9ef}
+.wcard .lg{display:flex;gap:14px;justify-content:center;font-size:12px;margin-top:4px;font-weight:600}
+.wcard .none{color:var(--muted);font-size:14px;padding:30px 0;text-align:center}
+@media (max-width:900px){.widgets{width:100%}}
+@media (max-width:760px){.widgets{grid-template-columns:1fr}.forecast{grid-template-columns:1fr}.orb{right:6vw;width:70px;height:70px}}
